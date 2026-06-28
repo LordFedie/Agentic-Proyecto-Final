@@ -7,15 +7,22 @@ __pycache__/
 .venv/
 venv/
 env/
+backend/.venv/
+backend/venv/
+backend/env/
 
 # Build / packaging
 build/
 dist/
 *.egg-info/
+frontend/dist/
 
 # Environment
 .env
 .env.local
+backend/.env
+frontend/.env
+frontend/.env.local
 
 # Testing / tooling
 .pytest_cache/
@@ -23,6 +30,7 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
+coverage/
 
 # IDE / OS
 .idea/
@@ -30,6 +38,7 @@ htmlcov/
 *.swp
 Thumbs.db
 Desktop.ini
+.DS_Store
 
 # Local databases and generated artifacts
 *.db
@@ -38,9 +47,17 @@ storage/
 data/vectorstore/
 data/processed/
 artifacts/
+backend/storage/
+backend/data/vectorstore/
+backend/data/processed/
 
 # Node
 node_modules/
+frontend/node_modules/
 
 # Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

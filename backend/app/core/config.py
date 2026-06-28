@@ -12,13 +12,14 @@ class Settings(BaseSettings):
     app_port: int = Field(default=8000, alias="APP_PORT")
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
     cors_origins: str = Field(default="http://localhost:5173,http://127.0.0.1:5173", alias="CORS_ORIGINS")
+    chat_runtime: str = Field(default="local", alias="CHAT_RUNTIME")
 
     ollama_api_base: str = Field(default="http://localhost:11434", alias="OLLAMA_API_BASE")
     ollama_provider: str = Field(default="ollama_chat", alias="OLLAMA_PROVIDER")
-    ollama_model_orchestrator: str = Field(default="qwen3:4b", alias="OLLAMA_MODEL_ORCHESTRATOR")
-    ollama_model_tutor: str = Field(default="qwen3:8b", alias="OLLAMA_MODEL_TUTOR")
-    ollama_model_keyboard: str = Field(default="qwen3:4b", alias="OLLAMA_MODEL_KEYBOARD")
-    ollama_model_practice: str = Field(default="phi4-mini:3.8b", alias="OLLAMA_MODEL_PRACTICE")
+    ollama_model_orchestrator: str = Field(default="piano-qwen3-4b", alias="OLLAMA_MODEL_ORCHESTRATOR")
+    ollama_model_tutor: str = Field(default="piano-qwen3-8b", alias="OLLAMA_MODEL_TUTOR")
+    ollama_model_keyboard: str = Field(default="piano-qwen3-4b", alias="OLLAMA_MODEL_KEYBOARD")
+    ollama_model_practice: str = Field(default="piano-phi4-mini", alias="OLLAMA_MODEL_PRACTICE")
     ollama_embedding_model: str = Field(default="bge-m3", alias="OLLAMA_EMBEDDING_MODEL")
 
     vector_store_path: Path = Field(default=Path("data/vectorstore"), alias="VECTOR_STORE_PATH")

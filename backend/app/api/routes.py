@@ -8,6 +8,7 @@ from app.schemas.chat import (
     ChatSessionResponse,
     PracticeEvaluationRequest,
     PracticeEvaluationResponse,
+    RuntimeStatusResponse,
     SongDetailResponse,
     SongListResponse,
 )
@@ -28,6 +29,11 @@ practice_service = PracticeSessionService()
 @api_router.get("/health")
 def healthcheck() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@api_router.get("/runtime/status", response_model=RuntimeStatusResponse)
+def get_runtime_status() -> RuntimeStatusResponse:
+    return RuntimeStatusResponse(**chat_service.get_runtime_status())
 
 
 @api_router.post("/chat/sessions", response_model=ChatSessionResponse)

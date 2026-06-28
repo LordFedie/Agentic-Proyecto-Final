@@ -28,12 +28,7 @@ class LocalOrchestrationService:
 
     @staticmethod
     def _detect_route(message: str) -> str:
-        lowered = message.lower()
-        if any(token in lowered for token in ("teclado", "yamaha", "casio", "roland", "korg")):
-            return "keyboard_expert"
-        if any(token in lowered for token in ("practica", "tempo", "errores", "precision", "midi")):
-            return "practice_coach"
-        return "tutor"
+        return detect_route(message)
 
     def _answer_keyboard_question(self, message: str) -> tuple[str, str, list[str]]:
         model_guess = self._extract_model_name(message)
@@ -110,3 +105,12 @@ class LocalOrchestrationService:
         cleaned = message.replace("?", " ").replace(",", " ").strip()
         tokens = [token for token in cleaned.split() if len(token) > 1]
         return " ".join(tokens[-2:]) if len(tokens) >= 2 else cleaned
+
+
+def detect_route(message: str) -> str:
+    lowered = message.lower()
+    if any(token in lowered for token in ("teclado", "yamaha", "casio", "roland", "korg")):
+        return "keyboard_expert"
+    if any(token in lowered for token in ("practica", "tempo", "errores", "precision", "midi")):
+        return "practice_coach"
+    return "tutor"

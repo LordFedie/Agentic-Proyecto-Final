@@ -35,7 +35,15 @@ class ChatResponse(BaseModel):
     session_id: str
     response: str
     route: str
+    runtime_used: str
     sources: list[str] = Field(default_factory=list)
+
+
+class RuntimeStatusResponse(BaseModel):
+    configured_runtime: str
+    active_runtime: str
+    adk_available: bool
+    adk_error: str | None = None
 
 
 class SongItem(BaseModel):
