@@ -1,0 +1,204 @@
+:root {
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  color: #112018;
+  background:
+    radial-gradient(circle at top left, rgba(237, 213, 142, 0.55), transparent 28%),
+    linear-gradient(135deg, #f6f1e4 0%, #e4ebde 48%, #d7e0d9 100%);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero-card,
+.panel,
+.notice {
+  border: 1px solid rgba(17, 32, 24, 0.08);
+  background: rgba(255, 252, 245, 0.84);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(36, 58, 46, 0.08);
+}
+
+.hero-card {
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.eyebrow,
+.panel-kicker,
+.badge,
+.route-tag,
+.song-meta,
+.chat-role {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+}
+
+.eyebrow,
+.panel-kicker,
+.chat-role {
+  color: #56695c;
+}
+
+.hero-card h1,
+.panel h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.hero-copy {
+  max-width: 68ch;
+  margin-bottom: 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.badge,
+.route-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #dce8d8;
+  color: #284133;
+  padding: 6px 10px;
+}
+
+.notice {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.notice.error {
+  border-color: rgba(138, 48, 36, 0.18);
+  background: rgba(255, 241, 236, 0.92);
+  color: #7a2416;
+}
+
+.chat-thread,
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-thread {
+  min-height: 360px;
+  max-height: 480px;
+  overflow: auto;
+  padding-right: 6px;
+  margin-bottom: 16px;
+}
+
+.chat-bubble,
+.song-card,
+.empty-state {
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.chat-bubble.assistant,
+.song-card,
+.empty-state {
+  background: #f0f3ea;
+}
+
+.chat-bubble.user {
+  background: #d7e8d9;
+  margin-left: 28px;
+}
+
+.chat-bubble p,
+.song-card p {
+  margin: 0;
+}
+
+.chat-role {
+  margin-bottom: 6px !important;
+}
+
+.route-tag {
+  margin-top: 10px;
+}
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-input {
+  width: 100%;
+  resize: vertical;
+  border-radius: 18px;
+  border: 1px solid rgba(17, 32, 24, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  padding: 14px 16px;
+  min-height: 110px;
+}
+
+.primary-button {
+  align-self: flex-end;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #1f5739 0%, #3f7f5b 100%);
+  color: white;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.song-title {
+  font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 20px;
+  }
+}

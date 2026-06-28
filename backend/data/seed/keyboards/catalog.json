@@ -1,0 +1,35 @@
+[
+  {
+    "brand": "Yamaha",
+    "model": "P-45",
+    "keys": 88,
+    "action": "Graded Hammer Standard",
+    "touch_sensitive": true,
+    "midi_usb": true,
+    "speakers": true,
+    "recommended_for": "principiantes",
+    "notes": "Piano digital de entrada muy usado para estudio basico."
+  },
+  {
+    "brand": "Casio",
+    "model": "CT-S300",
+    "keys": 61,
+    "action": "synth-action",
+    "touch_sensitive": true,
+    "midi_usb": true,
+    "speakers": true,
+    "recommended_for": "principiantes",
+    "notes": "Teclado portable orientado a iniciacion y practica ligera."
+  },
+  {
+    "brand": "Roland",
+    "model": "FP-10",
+    "keys": 88,
+    "action": "PHA-4 Standard",
+    "touch_sensitive": true,
+    "midi_usb": true,
+    "speakers": true,
+    "recommended_for": "principiantes-intermedios",
+    "notes": "Modelo compacto con accion apreciada para estudio serio."
+  }
+]
