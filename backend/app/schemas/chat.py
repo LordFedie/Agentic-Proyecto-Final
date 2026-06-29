@@ -63,6 +63,16 @@ class SongDetailResponse(BaseModel):
     path: str | None = None
 
 
+class SongPracticeResponse(BaseModel):
+    song_id: str
+    filename: str
+    note_count: int
+    duration_ms: int
+    lowest_note: int | None = None
+    highest_note: int | None = None
+    events: list["MidiEvent"]
+
+
 class MidiEvent(BaseModel):
     note: int = Field(ge=0, le=127)
     start_ms: int = Field(ge=0)

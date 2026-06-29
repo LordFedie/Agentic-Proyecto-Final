@@ -48,7 +48,10 @@ export function ChatPanel(props: ChatPanelProps) {
           >
             <p className="chat-role">{message.role === "assistant" ? "Sistema" : "Tu"}</p>
             <p>{message.content}</p>
-            {message.route ? <span className="route-tag">{message.route}</span> : null}
+            <div className="message-tags">
+              {message.route ? <span className="route-tag">{message.route}</span> : null}
+              {message.runtimeUsed ? <span className="route-tag">{message.runtimeUsed}</span> : null}
+            </div>
           </article>
         ))}
       </div>

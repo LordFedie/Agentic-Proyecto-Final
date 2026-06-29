@@ -33,3 +33,30 @@ Hay dos modos:
 ## Modelos Ollama
 
 Para descargar y crear las variantes estables del proyecto, sigue [backend/ollama/README.md](C:/Users/dsanm/OneDrive/Escritorio/Universidad/AgenticAI/Agentic-Proyecto-Final/backend/ollama/README.md).
+
+## Ingesta y embeddings
+
+El RAG del tutor usa embeddings locales con `Ollama` y el modelo configurado en `OLLAMA_EMBEDDING_MODEL`.
+
+### Dónde poner los archivos
+
+- libros y apuntes pedagógicos: `backend/data/documents/books`
+- manuales o fichas técnicas: `backend/data/documents/manuals`
+
+Se aceptan estos formatos:
+
+- `.pdf`
+- `.txt`
+- `.md`
+
+### Cómo reindexar
+
+Con `Ollama` corriendo y `bge-m3` descargado:
+
+```bash
+python scripts/index_documents.py --pretty
+```
+
+Eso reconstruye el índice completo y deja un manifiesto en:
+
+- `backend/data/processed/index_manifest.json`

@@ -31,7 +31,8 @@ textarea {
 
 .hero-card,
 .panel,
-.notice {
+.notice,
+.status-strip {
   border: 1px solid rgba(17, 32, 24, 0.08);
   background: rgba(255, 252, 245, 0.84);
   backdrop-filter: blur(10px);
@@ -42,6 +43,67 @@ textarea {
 .hero-card {
   padding: 28px;
   margin-bottom: 20px;
+}
+
+.status-strip {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.status-strip.ok {
+  border-color: rgba(35, 96, 60, 0.16);
+}
+
+.status-strip.warning {
+  border-color: rgba(161, 106, 28, 0.18);
+  background: rgba(255, 247, 231, 0.88);
+}
+
+.status-strip.loading {
+  opacity: 0.85;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  margin-top: 6px;
+  flex: 0 0 auto;
+}
+
+.status-dot.ok {
+  background: #2f7c4b;
+}
+
+.status-dot.warning {
+  background: #be7e24;
+}
+
+.status-dot.muted {
+  background: #89998d;
+}
+
+.status-title,
+.status-copy,
+.status-error {
+  margin: 0;
+}
+
+.status-title {
+  font-weight: 600;
+}
+
+.status-copy,
+.status-error {
+  color: #475a4d;
+}
+
+.status-error {
+  margin-top: 4px;
+  color: #8a3b1e;
 }
 
 .eyebrow,
@@ -157,6 +219,13 @@ textarea {
   margin-top: 10px;
 }
 
+.message-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 .chat-form {
   display: flex;
   flex-direction: column;
@@ -192,6 +261,83 @@ textarea {
   font-weight: 600;
 }
 
+.song-button {
+  width: 100%;
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.song-button.active {
+  border-color: rgba(31, 87, 57, 0.2);
+  background: #dceadf;
+}
+
+.practice-section {
+  margin-top: 20px;
+}
+
+.practice-panel {
+  overflow: hidden;
+}
+
+.practice-summary {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #eff4ed;
+}
+
+.summary-label,
+.summary-value,
+.practice-footnote {
+  color: #4a5d51;
+}
+
+.summary-label,
+.summary-value {
+  font-size: 0.88rem;
+}
+
+.timeline-shell {
+  overflow: auto;
+  padding-bottom: 6px;
+}
+
+.timeline-grid {
+  position: relative;
+  min-width: 900px;
+  height: 360px;
+  border-radius: 22px;
+  background:
+    linear-gradient(to right, rgba(31, 87, 57, 0.06) 1px, transparent 1px),
+    linear-gradient(to top, rgba(31, 87, 57, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(235, 242, 233, 0.95));
+  background-size: 5% 100%, 100% 12.5%, 100% 100%;
+  border: 1px solid rgba(17, 32, 24, 0.08);
+}
+
+.timeline-note {
+  position: absolute;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2c7b4a 0%, #9bc67d 100%);
+  box-shadow: 0 8px 18px rgba(44, 123, 74, 0.22);
+}
+
+.practice-footnote {
+  margin-bottom: 0;
+}
+
 @media (max-width: 920px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -200,5 +346,9 @@ textarea {
   .app-shell {
     width: min(100% - 20px, 1180px);
     padding-top: 20px;
+  }
+
+  .practice-summary {
+    grid-template-columns: 1fr;
   }
 }

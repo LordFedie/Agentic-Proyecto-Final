@@ -1,45 +1,29 @@
-from pathlib import Path
+import argparse
+import json
 
-from pypdf import PdfReader
-
-from app.core.config import get_settings
-from app.services.rag.vector_store import LocalVectorStore
+from app.services.rag.ingestion import DocumentIngestionService
 
 
-def extract_text(pdf_path: Path) -> str:
-    reader = PdfReader(str(pdf_path))
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Index local pedagogical and manual documents.")
+    parser.add_argument(
+        "--pretty",
+        action="store_true",
+        help="Print the indexing manifest as formatted JSON.",
+    )
+    args = parser.parse_args()
 
+    ingestion_service = DocumentIngestionService()
+    manifest = ingestion_service.rebuild_index()
 
-def chunk_text(text: str, chunk_size: int = 1000, overlap: int = 150) -> list[str]:
-    chunks: list[str] = []
-    start = 0
-    while start < len(text):
-        end = min(len(text), start + chunk_size)
-        chunks.append(text[start:end].strip())
-        start = max(end - overlap, end)
-    return [chunk for chunk in chunks if chunk]
-
-
-def index_folder(folder: Path, source_type: str) -> None:
-    vector_store = LocalVectorStore()
-    documents: list[str] = []
-    metadatas: list[dict] = []
-    ids: list[str] = []
-
-    for pdf_path in sorted(folder.glob("*.pdf")):
-        raw_text = extract_text(pdf_path)
-        for index, chunk in enumerate(chunk_text(raw_text)):
-            documents.append(chunk)
-            metadatas.append({"source": pdf_path.name, "source_type": source_type, "chunk": index})
-            ids.append(f"{pdf_path.stem}-{index}")
-
-    if documents:
-        vector_store.add_documents(documents=documents, metadatas=metadatas, ids=ids)
+    if args.pretty:
+        print(json.dumps(manifest, ensure_ascii=True, indent=2))
+    else:
+        print(
+            f"Indexed {manifest['documents_indexed']} documents into "
+            f"{manifest['chunks_indexed']} chunks using {manifest['embedding_model']}."
+        )
 
 
 if __name__ == "__main__":
-    settings = get_settings()
-    index_folder(settings.books_path, "book")
-    index_folder(settings.manuals_path, "manual")
-    print("Indexing complete.")
+    main()

@@ -11,6 +11,7 @@ from app.schemas.chat import (
     RuntimeStatusResponse,
     SongDetailResponse,
     SongListResponse,
+    SongPracticeResponse,
 )
 from app.services.chat import ChatApplicationService
 from app.services.conversation import ConversationService
@@ -65,6 +66,14 @@ def get_song(song_id: str) -> SongDetailResponse:
     if not song["found"]:
         raise HTTPException(status_code=404, detail="song not found")
     return SongDetailResponse(**song)
+
+
+@api_router.get("/songs/{song_id}/practice", response_model=SongPracticeResponse)
+def get_song_practice(song_id: str) -> SongPracticeResponse:
+    payload = song_service.get_song_practice_payload(song_id)
+    if not payload["found"]:
+        raise HTTPException(status_code=404, detail="song not found")
+    return SongPracticeResponse(**{key: value for key, value in payload.items() if key != "found"})
 
 
 @api_router.post("/practice/evaluate", response_model=PracticeEvaluationResponse)

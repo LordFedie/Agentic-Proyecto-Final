@@ -3,10 +3,12 @@ import { Song } from "../types";
 type SongsPanelProps = {
   loading: boolean;
   songs: Song[];
+  onSelectSong: (songId: string) => void;
+  selectedSongId: string | null;
 };
 
 export function SongsPanel(props: SongsPanelProps) {
-  const { loading, songs } = props;
+  const { loading, songs, onSelectSong, selectedSongId } = props;
 
   return (
     <section className="panel">
@@ -28,10 +30,15 @@ export function SongsPanel(props: SongsPanelProps) {
 
       <div className="song-list">
         {songs.map((song) => (
-          <article className="song-card" key={song.id}>
+          <button
+            className={`song-card song-button ${selectedSongId === song.id ? "active" : ""}`}
+            key={song.id}
+            onClick={() => onSelectSong(song.id)}
+            type="button"
+          >
             <p className="song-title">{song.id}</p>
             <p className="song-meta">{song.filename}</p>
-          </article>
+          </button>
         ))}
       </div>
     </section>
